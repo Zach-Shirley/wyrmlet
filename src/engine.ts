@@ -44,7 +44,8 @@ export class Wyrm {
     this.rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
     for (const p of G.walls) this.wallSet.add(this.key(p));
     const d = DV[G.dir];
-    this.body = [G.start, { x: G.start.x - d.x, y: G.start.y - d.y }, { x: G.start.x - 2 * d.x, y: G.start.y - 2 * d.y }];
+    const at = (k: number) => ({ x: (G.start.x - k * d.x + G.w) % G.w, y: (G.start.y - k * d.y + G.h) % G.h });
+    this.body = [at(0), at(1), at(2)];
     this.dir = G.dir;
     this.placeFruit();
   }
@@ -94,7 +95,7 @@ export class Wyrm {
     const free = this.freeCells(block);
     if (!free.length) return;
     this.gold = free[Math.floor(this.rnd() * free.length)];
-    this.goldLeft = 40;
+    this.goldLeft = Math.round(this.speed * 6); // about 6 seconds at any speed
   }
 
   /** Ticks per second for the current length: speeds up as the wyrm grows. */

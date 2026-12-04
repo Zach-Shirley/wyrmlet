@@ -79,7 +79,7 @@ export class Renderer {
     }
     // fruit
     if (g.fruit) this.star(ox + (g.fruit.x + 0.5) * s, oy + (g.fruit.y + 0.5) * s + Math.sin(t * 4) * s * 0.06, s * 0.5, '#ffb03a', '#ff7a2a', t);
-    if (g.gold && (g.goldLeft > 12 || Math.floor(t * 8) % 2 === 0)) {
+    if (g.gold && (g.goldLeft > g.speed * 1.5 || Math.floor(t * 8) % 2 === 0)) {
       const gx = ox + (g.gold.x + 0.5) * s, gy = oy + (g.gold.y + 0.5) * s;
       c.strokeStyle = 'rgba(255,240,150,0.7)'; c.lineWidth = 2;
       c.beginPath(); c.arc(gx, gy, s * (0.55 + 0.1 * Math.sin(t * 6)), 0, 7); c.stroke();

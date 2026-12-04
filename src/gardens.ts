@@ -163,7 +163,7 @@ export const GARDENS: Garden[] = [
     '#..#...............#',
     '#..................#',
     '####################',
-  ], { dir: 'down', goal: 15, par: 60 }),
+  ], { dir: 'down', goal: 12, par: 55 }),
 
   parse('Crosswinds', 'A cloud cross in the middle and four drifting puffs.', [
     '####################',

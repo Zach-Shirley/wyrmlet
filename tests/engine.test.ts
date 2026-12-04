@@ -74,7 +74,7 @@ describe('wyrm rules', () => {
     for (let i = 0; i < 5; i++) { const n = { x: (g.head.x + 1) % 20, y: g.head.y }; g.fruit = n; g.step(); }
     expect(g.gold).not.toBeNull();
     g.fruit = null; g.gold = { ...g.gold!, y: (g.head.y + 10) % 20 };
-    for (let i = 0; i < 40; i++) g.step();
+    for (let i = 0; i < 100; i++) g.step();
     expect(g.gold).toBeNull();
   });
 });
@@ -101,7 +101,10 @@ describe('gardens', () => {
     it(`${G.name}: safe start, open cells all connected, room for the goal`, () => {
       const wy = new Wyrm(G, 1);
       const wall = new Set(G.walls.map(p => p.y * G.w + p.x));
-      for (const p of wy.body) expect(wall.has(p.y * G.w + p.x), `${G.name} body on wall`).toBe(false);
+      for (const p of wy.body) {
+        expect(wall.has(p.y * G.w + p.x), `${G.name} body on wall`).toBe(false);
+        expect(p.x >= 0 && p.y >= 0 && p.x < G.w && p.y < G.h, `${G.name} body off the board`).toBe(true);
+      }
       // three clear cells straight ahead
       const d = DV[G.dir];
       for (let i = 1; i <= 3; i++) {
