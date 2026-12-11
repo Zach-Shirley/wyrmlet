@@ -31,7 +31,7 @@ On Git Bash for Windows, set `MSYS_NO_PATHCONV=1` before passing `BASE_PATH`.
 
 ## How it works
 
-Vite and TypeScript, drawn on a 2D canvas, with no runtime dependencies. `src/engine.ts` holds the rules apart from drawing: a two-turn input queue that ignores reversing, growth, tail-following, wrap-around, golden stars that fade, and storm puffs that patrol a lane. `src/gardens.ts` draws each garden as a 20×20 text map. `src/render.ts` smooths the wyrm between grid steps and paints the sunset sky, cloud walls and starfruit. All music and sound effects are synthesised in code with Web Audio (`src/audio.ts`): an original pentatonic marimba groove, plus a bite sound that climbs as you chain fruit. `build/pwa-plugin.ts` writes a service worker that precaches the build relative to its own scope.
+Vite and TypeScript, drawn on a 2D canvas, with no runtime dependencies. `src/engine.ts` holds the rules apart from drawing: a two-turn input queue that ignores reversing, growth, tail-following, wrap-around, golden stars that fade, and storm puffs that patrol a lane. `src/gardens.ts` draws each garden as a 20×20 text map. Endless Sky is a taller 14-wide garden on upright phones so the squares stay big. `src/render.ts` smooths the wyrm between grid steps and paints the sunset sky, cloud walls and starfruit. All music and sound effects are synthesised in code with Web Audio (`src/audio.ts`): an original pentatonic marimba groove, plus a bite sound that climbs as you chain fruit. `build/pwa-plugin.ts` writes a service worker that precaches the build relative to its own scope.
 
 ## Verification
 

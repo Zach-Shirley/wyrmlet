@@ -31,7 +31,15 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-function garden(): Garden { return mode.kind === 'endless' ? ENDLESS : GARDENS[mode.index]; }
+/** Endless Sky fills the screen: on a tall phone it's a tall garden with bigger squares. */
+function endlessGarden(): Garden {
+  const w = window.innerWidth, h = window.innerHeight;
+  if (h < w * 1.2) return ENDLESS;
+  const cols = 14, cell = (w - 20) / cols;
+  const rows = Math.max(16, Math.min(24, Math.floor((h - 56 - (touch ? 166 : 0) - 16) / cell)));
+  return { ...ENDLESS, w: cols, h: rows, start: { x: 4, y: rows >> 1 } };
+}
+function garden(): Garden { return mode.kind === 'endless' ? endlessGarden() : GARDENS[mode.index]; }
 
 function start(m: Mode) {
   mode = m;

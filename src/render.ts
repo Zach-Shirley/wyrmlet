@@ -60,9 +60,9 @@ export class Renderer {
     c.save(); c.translate(sx, sy);
     const { cell: s, ox, oy } = this; const G = g.G;
     // garden bed
-    c.fillStyle = 'rgba(255,255,255,0.10)';
+    c.fillStyle = 'rgba(38,18,74,0.42)';
     c.beginPath(); c.roundRect(ox - 6, oy - 6, G.w * s + 12, G.h * s + 12, 16); c.fill();
-    c.strokeStyle = G.wrap ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.18)'; c.lineWidth = 2;
+    c.strokeStyle = G.wrap ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.22)'; c.lineWidth = 2;
     if (G.wrap) c.setLineDash([6, 6]);
     c.stroke(); c.setLineDash([]);
     c.fillStyle = 'rgba(255,255,255,0.05)';
@@ -148,14 +148,14 @@ export class Renderer {
       if (Math.abs(a.x - b2.x) + Math.abs(a.y - b2.y) > s * 1.5) continue;
       const k = i / Math.max(1, n - 1);
       c.strokeStyle = `hsl(${(170 + k * 140 + t * 10) % 360} 70% ${g.alive ? 62 : 45}%)`;
-      c.lineWidth = s * (0.8 - k * 0.3);
+      c.lineWidth = s * (0.86 - k * 0.3);
       c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b2.x, b2.y); c.stroke();
     }
     for (let i = n - 1; i >= 0; i--) {
       const p = pts[i];
       const k = i / Math.max(1, n - 1);
       const hue = (170 + k * 140 + t * 10) % 360;
-      const r = s * (i === 0 ? 0.5 : 0.44 - k * 0.14);
+      const r = s * (i === 0 ? 0.58 : 0.46 - k * 0.14);
       c.fillStyle = `hsl(${hue} 70% ${g.alive ? 62 : 45}%)`;
       c.beginPath(); c.arc(p.x, p.y, r, 0, 7); c.fill();
       c.fillStyle = `hsla(${hue} 90% 85% / 0.55)`;

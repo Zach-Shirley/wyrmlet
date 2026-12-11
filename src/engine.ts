@@ -99,7 +99,7 @@ export class Wyrm {
   }
 
   /** Ticks per second for the current length: speeds up as the wyrm grows. */
-  get speed() { return Math.min(13, 6.5 + (this.length - 3) * 0.12); }
+  get speed() { return Math.min(13, 7 + (this.length - 3) * 0.14); }
 
   step() {
     if (!this.alive || this.won) return;
